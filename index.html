@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Maturidade de Indicação Geográfica (IG)</title>
+<meta name="description" content="Veja em que ponto está a sua Indicação Geográfica: o estágio de cada fase, o que trava o avanço e se o pedido ao INPI está pronto.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8fafc">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke-width='44' stroke-linecap='round'%3E%3Cpath d='M162.5 30.7A120 120 0 0 1 269.3 137.5' stroke='%23005596'/%3E%3Cpath d='M269.3 162.5A120 120 0 0 1 162.5 269.3' stroke='%23a82835'/%3E%3Cpath d='M137.5 269.3A120 120 0 0 1 30.7 162.5' stroke='%23e7a723'/%3E%3Cpath d='M30.7 137.5A120 120 0 0 1 137.5 30.7' stroke='%23006333'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css?v=d7d9eaeed4">
+</head>
+<body data-tela="step-intro">
+<header class="topo">
+<div class="marca">
+<svg width="36" height="36" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke-width="34" stroke-linecap="round"><path d="M162.5 30.7 A120 120 0 0 1 269.3 137.5" stroke="#005596"></path><path d="M269.3 162.5 A120 120 0 0 1 162.5 269.3" stroke="#a82835"></path><path d="M137.5 269.3 A120 120 0 0 1 30.7 162.5" stroke="#e7a723"></path><path d="M30.7 137.5 A120 120 0 0 1 137.5 30.7" stroke="#006333"></path></g></svg>
+<span>Maturidade de IG</span>
+</div>
+<nav aria-label="Ajuda">
+<a href="#como-funciona">Como funciona</a>
+<a href="#fontes">Fontes</a>
+<button type="button" onclick="abrirGlossario()" class="btn btn-contorno btn-menor">Glossário</button>
+</nav>
+</header>
+<p id="anuncio" role="status" class="so-leitor"></p>
+<main>
+<div id="step-intro" class="step">
+<section class="abertura">
+<div class="abertura-texto">
+<p class="sobretitulo">Círculo virtuoso da qualidade vinculada à origem</p>
+<h1 tabindex="-1">Em que ponto está a sua Indicação Geográfica?</h1>
+<p class="chamada">Responda sobre o produto, as regras, a organização e o território. O grupo recebe o estágio de cada fase, o que trava o avanço e se o pedido ao INPI está pronto.</p>
+<section id="avaliacao-salva" aria-labelledby="titulo-salva" hidden>
+<h2 id="titulo-salva">Há uma avaliação salva neste navegador</h2>
+<p id="salva-resumo"></p>
+<div class="botoes">
+<button type="button" id="salva-continuar" onclick="continuarAvaliacaoSalva()" class="btn btn-azul">Continuar de onde parou</button>
+<button type="button" onclick="baixarAvaliacao()" class="btn btn-contorno">Baixar as respostas</button>
+<button type="button" onclick="apagarAvaliacaoSalva()" class="btn btn-contorno">Apagar</button>
+</div>
+</section>
+<div class="botoes">
+<button type="button" onclick="showStep('step-setup')" class="btn btn-azul btn-grande">Iniciar avaliação <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<button type="button" onclick="document.getElementById('arquivo-avaliacao').click()" class="btn btn-contorno btn-grande">Abrir um arquivo baixado</button>
+<input type="file" id="arquivo-avaliacao" accept=".json,application/json" aria-label="Arquivo da avaliação" hidden>
+</div>
+<p id="intro-aviso" role="alert" class="mensagem" hidden></p>
+<p class="privacidade">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<span>As respostas ficam só neste navegador. Nada é enviado. Se o computador é de uso comum, baixem as respostas no fim e apaguem a cópia que ficou aqui.</span>
+</p>
+</div>
+<figure class="circulo">
+<svg viewBox="-60 -10 420 320" role="img" aria-label="Círculo virtuoso da FAO: 1 Identificação, 2 Qualificação, 3 Remuneração, 4 Reprodução, com os atores locais ao centro">
+<g fill="none" stroke-width="26" stroke-linecap="round">
+<path d="M162.5 30.7 A120 120 0 0 1 269.3 137.5" stroke="#005596"></path>
+<path d="M269.3 162.5 A120 120 0 0 1 162.5 269.3" stroke="#a82835"></path>
+<path d="M137.5 269.3 A120 120 0 0 1 30.7 162.5" stroke="#e7a723"></path>
+<path d="M30.7 137.5 A120 120 0 0 1 137.5 30.7" stroke="#006333"></path>
+</g>
+<g font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="26" text-anchor="middle">
+<text x="208" y="100" fill="#005596">1</text>
+<text x="208" y="218" fill="#a82835">2</text>
+<text x="92" y="218" fill="#8a5a00">3</text>
+<text x="92" y="100" fill="#006333">4</text>
+</g>
+<g font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#334155">
+<text x="150" y="146">Atores</text>
+<text x="150" y="163">locais</text>
+</g>
+<g font-family="Inter, sans-serif" font-size="15" font-weight="600">
+<text x="200" y="10" fill="#005596">Identificação</text>
+<text x="200" y="302" fill="#a82835">Qualificação</text>
+<text x="100" y="302" fill="#8a5a00" text-anchor="end">Remuneração</text>
+<text x="100" y="10" fill="#006333" text-anchor="end">Reprodução</text>
+</g>
+</svg>
+</figure>
+</section>
+<section id="como-funciona" class="fases-inicio" aria-label="As quatro fases">
+<div class="fase-ID">
+<span class="numero" aria-hidden="true">1</span>
+<h2>Identificação</h2>
+<p>O que torna o produto único e quem está disposto a agir junto.</p>
+<p class="quantas" data-fase="ID"></p>
+</div>
+<div class="fase-QL">
+<span class="numero" aria-hidden="true">2</span>
+<h2>Qualificação</h2>
+<p>As regras do caderno de especificações, a zona e o controle.</p>
+<p class="quantas" data-fase="QL"></p>
+</div>
+<div class="fase-RM">
+<span class="numero" aria-hidden="true">3</span>
+<h2>Remuneração</h2>
+<p>A entidade coletiva que gere a IG e a estratégia comum de mercado.</p>
+<p class="quantas" data-fase="RM"></p>
+</div>
+<div class="fase-RP">
+<span class="numero" aria-hidden="true">4</span>
+<h2>Reprodução</h2>
+<p>Benefícios bem divididos e recursos do lugar preservados.</p>
+<p class="quantas" data-fase="RP"></p>
+</div>
+</section>
+<section class="leituras" aria-label="Outras leituras do relatório">
+<div>
+<span class="numero fase-PP" aria-hidden="true">5</span>
+<p><strong>Políticas públicas.</strong> Apoio técnico e programas que atravessam todas as fases. Aparece no relatório como contexto, sem nota.</p>
+</div>
+<div>
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"></path><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"></path></svg>
+<p><strong>Pronto para o pedido no INPI?</strong> A calculadora confere os requisitos da Portaria INPI/PR nº 04/2022 ao lado da maturidade.</p>
+</div>
+</section>
+<p class="pequeno limite">A calculadora orienta o grupo. Ela não substitui o exame do INPI nem a análise de um especialista.</p>
+<footer id="fontes" class="rodape">
+<dl class="creditos">
+<div>
+<dt>Autoria</dt>
+<dd class="autor">Abner Nery</dd>
+<dd class="perfil">Mestre em Propriedade Intelectual pela UFBA, especialista em Data Science pela Universidade SENAI CIMATEC e advogado. Atua em propriedade intelectual, indicações geográficas, valoração de ativos e desenvolvimento econômico.</dd>
+<dd class="autor">Alcides Caldas</dd>
+<dd class="perfil">Doutor em Geografia pela Universidade de Santiago de Compostela e professor titular da UFBA. Pesquisa indicações geográficas e desenvolvimento territorial. Orientou a dissertação que integra a base do IG Scan.</dd>
+</div>
+<div>
+<dt>Base da metodologia</dt>
+<dd>Guia FAO 2010 e casos FAO 2013</dd>
+<dd>Portaria INPI/PR nº 04/2022</dd>
+</div>
+<div>
+<dt>Contato</dt>
+<dd><a href="mailto:abner.nery@outlook.com">abner.nery@outlook.com</a></dd>
+</div>
+</dl>
+<p>Desenvolvido com apoio de inteligência artificial (Claude, da Anthropic), sob direção e revisão dos autores.</p>
+<p>© 2026 Abner Viana Nery · IG Scan 2.0</p>
+<details>
+<summary><span class="fechado">Ver mais: termos de uso</span><span class="aberto">Ver menos</span></summary>
+<p>O código do IG Scan 2.0 está sob a licença PolyForm Noncommercial 1.0.0. As perguntas, os critérios, as recomendações e os demais textos estão sob a licença CC BY-NC-SA 4.0. Materiais de terceiros seguem as próprias licenças.</p>
+<p>Permissão adicional, válida para o código e para os textos: produtores, associações, cooperativas e outras entidades que representem uma Indicação Geográfica podem usar a ferramenta gratuitamente para avaliar os próprios projetos, mesmo que exerçam atividade comercial. Estudantes, professores, pesquisadores e instituições de ensino e pesquisa, públicas ou privadas, podem usá-la gratuitamente em ensino, pesquisa e extensão. Os demais usos comerciais, como consultoria paga ou revenda, dependem de autorização do autor.</p>
+</details>
+</footer>
+</div>
+<div id="step-setup" class="step">
+<ol class="etapas" aria-label="Etapas">
+<li aria-current="step">1 · Configuração</li>
+<li>2 · Questionário</li>
+<li>3 · Relatório</li>
+</ol>
+<h1 tabindex="-1">Sobre o projeto</h1>
+<p>Três respostas rápidas ajustam as perguntas ao momento do grupo.</p>
+<div class="cartao formulario">
+<div class="dois-campos">
+<div>
+<label for="ig-name">Nome da Indicação Geográfica ou produto candidato</label>
+<input type="text" id="ig-name" class="campo" placeholder="Ex: Cachaça Cabeceira do Rio" autocomplete="off">
+</div>
+<div>
+<label for="organization-name">Organização/Grupo Avaliado</label>
+<input type="text" id="organization-name" class="campo" placeholder="Ex: Cooperativa de Produtores XYZ" autocomplete="off">
+</div>
+</div>
+<fieldset>
+<legend>Onde fica a IG?</legend>
+<div class="tres-campos">
+<div>
+<label for="ig-municipios">Município ou municípios</label>
+<input type="text" id="ig-municipios" class="campo" placeholder="Ex: Utinga" autocomplete="off">
+</div>
+<div>
+<label for="ig-estado">Estado</label>
+<input type="text" id="ig-estado" class="campo" placeholder="Ex: Bahia" autocomplete="off">
+</div>
+<div>
+<label for="ig-pais">País</label>
+<input type="text" id="ig-pais" class="campo" value="Brasil" autocomplete="off">
+</div>
+</div>
+<label for="ig-area">Delimitação da área</label>
+<textarea id="ig-area" rows="3" class="campo" placeholder="Ex: todo o município, ou só as comunidades perto do rio" aria-describedby="ig-area-nota"></textarea>
+<p class="pequeno" id="ig-area-nota">Digam até onde vai a área, mesmo que ainda seja só uma ideia. O que ainda não souberem pode ficar em branco: nada disso muda a nota.</p>
+</fieldset>
+<fieldset>
+<legend>A IG já está registrada no INPI?</legend>
+<div class="opcoes">
+<label class="opcao"><input type="radio" name="momento" value="nao"> <strong>Ainda não</strong></label>
+<label class="opcao"><input type="radio" name="momento" value="sim"> <strong>Sim, já tem registro</strong></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Que tipo de IG os produtores têm ou querem?</legend>
+<div class="opcoes">
+<label class="opcao"><input type="radio" name="especie" value="IP"> <strong>Indicação de Procedência:</strong> <span>o lugar ficou famoso pelo produto.</span></label>
+<label class="opcao"><input type="radio" name="especie" value="DO"> <strong>Denominação de Origem:</strong> <span>é o lugar, com sua natureza e seu povo, que dá ao produto a sua qualidade.</span></label>
+<label class="opcao"><input type="radio" name="especie" value="nao-sei"> <strong>Ainda não sei</strong></label>
+</div>
+<p class="pequeno">Portaria INPI/PR nº 04/2022, art. 9º. A escolha muda a pergunta sobre o vínculo com o lugar.</p>
+</fieldset>
+<fieldset>
+<legend>Quantos produtores há na área?</legend>
+<div class="opcoes">
+<label class="opcao"><input type="radio" name="produtores" value="varios"> <strong>Mais de um</strong></label>
+<label class="opcao"><input type="radio" name="produtores" value="um"> <strong>Um só</strong></label>
+</div>
+</fieldset>
+<p id="setup-aviso" role="alert" class="mensagem" hidden></p>
+</div>
+<div class="navegacao">
+<button type="button" onclick="showStep('step-intro')" class="btn btn-contorno">Voltar</button>
+<button type="button" onclick="startAssessment()" class="btn btn-azul">Começar questionário <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<div id="step-assessment" class="step">
+<div class="q-topo" id="q-topo">
+<button type="button" onclick="goBack()" class="btn btn-texto botao-voltar so-celular" disabled>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+Voltar
+</button>
+<div class="q-linha">
+<p class="q-fase" id="question-phase">Fase X</p>
+<p class="q-conta"><span id="question-progress-within-phase">Pergunta 1 de X</span><span id="progress-total"></span></p>
+</div>
+<button type="button" onclick="abrirGlossario()" class="btn btn-texto so-celular">Glossário</button>
+<div class="progresso" id="progress-bar" role="img" aria-label="Progresso"></div>
+<div class="progresso-nomes" id="progress-names" aria-hidden="true"></div>
+</div>
+<div id="question-card" class="cartao">
+<p id="question-base" class="selo" hidden></p>
+<h1 id="question-text" tabindex="-1">Carregando pergunta...</h1>
+<details id="question-help" hidden>
+<summary>O que isso quer dizer?</summary>
+<p id="question-help-text"></p>
+</details>
+<div id="question-answers" role="radiogroup" aria-labelledby="question-text"></div>
+<div id="question-reason" class="motivo" hidden>
+<label for="question-reason-text">Por que não se aplica?</label>
+<p class="quando" id="question-reason-when">Usem só quando a pergunta nunca vai caber no projeto. Se ainda falta fazer ou criar, a resposta é "<span id="question-reason-no">Ainda não</span>".</p>
+<textarea id="question-reason-text" rows="2" class="campo" aria-describedby="question-reason-when question-reason-note"></textarea>
+<p class="pequeno" id="question-reason-note">Bastam poucas palavras. O motivo sai no relatório, ao lado da pergunta.</p>
+</div>
+<p id="question-warning" role="alert" class="mensagem" hidden></p>
+</div>
+<div class="q-acoes">
+<button type="button" onclick="goBack()" class="btn btn-contorno botao-voltar so-computador" disabled>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+Voltar
+</button>
+<div class="q-acoes-fim">
+<button type="button" id="save-button" onclick="salvarESair()" class="btn btn-texto">Salvar e continuar depois</button>
+<button type="button" id="report-button" onclick="irParaORelatorio()" class="btn btn-contorno" hidden>Ir para o relatório</button>
+<button type="button" id="next-button" onclick="proximaPergunta()" class="btn btn-azul"><span id="next-text">Próxima</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<div id="sem-armazenamento" role="alert" class="cartao" hidden>
+<p>Este navegador não deixou salvar as respostas. Antes de fechar a página, baixem o arquivo para não perder o que já responderam.</p>
+<button type="button" onclick="baixarAvaliacao()" class="btn btn-contorno">Baixar as respostas</button>
+</div>
+</div>
+<div id="step-report" class="step">
+<div id="relatorio-conteudo">
+<div id="resumo">
+<div class="r-topo">
+<div>
+<p id="report-titulo">Relatório de Maturidade e Plano de Execução</p>
+<h1 id="report-ig-name" tabindex="-1" aria-describedby="report-titulo">IG: Café das Montanhas</h1>
+<p id="report-organization-name">Organização: Associação XYZ</p>
+<p id="report-local" hidden></p>
+<p id="report-momento"></p>
+</div>
+<div class="botoes no-print">
+<button type="button" onclick="baixarAvaliacao()" class="btn btn-contorno">Baixar as respostas</button>
+<button type="button" onclick="imprimir('completo')" class="btn btn-contorno">Imprimir o relatório completo</button>
+<button type="button" onclick="imprimir('resumo')" class="btn btn-azul">Imprimir o resumo</button>
+</div>
+</div>
+<div class="r-cartoes">
+<section class="cartao r-estagio" aria-labelledby="titulo-estagio">
+<h2 id="titulo-estagio">Estágio Geral de Maturidade</h2>
+<div class="r-nivel">
+<p class="r-situacao" id="report-overall-status">Inicial</p>
+<div class="r-marcas" id="report-overall-level" aria-hidden="true"></div>
+</div>
+<p id="report-overall-comment"></p>
+</section>
+<section class="cartao" aria-labelledby="titulo-pronto" aria-live="polite">
+<h2 id="titulo-pronto">Pronto para o pedido no INPI?</h2>
+<p class="r-situacao" id="report-inpi-status">Ainda não</p>
+<p id="report-inpi-comment"></p>
+</section>
+</div>
+<p class="pequeno limite">A calculadora orienta o grupo. Ela não substitui o exame do INPI nem a análise de um especialista.</p>
+<h2>Progresso por fase</h2>
+<div id="report-table-body" class="r-fases"></div>
+<section id="resumo-primeiro" aria-labelledby="titulo-primeiro">
+<h2 id="titulo-primeiro">O que falta primeiro</h2>
+<div id="report-primeiro" class="cartao r-primeiro"></div>
+</section>
+</div>
+<p class="pequeno r-explica">
+Cada pergunta que conta vale 1 ponto quando a resposta é "Sim" e meio ponto quando está em parte ou em andamento. Requisito de base que não seja "Sim" segura a fase na faixa Intermediária. Sinais de alerta e políticas públicas não entram na nota. Fase marcada como preparação só entra no estágio geral depois do registro. A regra completa e a conta de cada fase estão no fim do relatório.
+</p>
+<section id="report-area" class="r-secao r-cinza" aria-labelledby="titulo-area" hidden>
+<h2 id="titulo-area">Área da IG</h2>
+<p id="report-area-lugar"></p>
+<p id="report-area-texto"></p>
+</section>
+<section id="report-registro" class="r-secao r-cinza" aria-labelledby="titulo-registro" hidden>
+<h2 id="titulo-registro"></h2>
+<div id="report-registro-texto"></div>
+</section>
+<section class="r-secao" aria-labelledby="titulo-falta">
+<h2 id="titulo-falta">O que falta, fase por fase</h2>
+<p class="pequeno">Os requisitos de base vêm primeiro. Requisito de base é o que o guia FAO trata como condição prévia ou o que a Portaria INPI/PR nº 04/2022 exige para o pedido. Enquanto um deles não for "Sim", a fase não passa de Intermediária.</p>
+<p class="fonte">Nas fontes, "Portaria" é a INPI/PR nº 04/2022, e "Casos FAO 2013" é o livro dos quatro casos piloto.</p>
+<div id="report-falta" class="r-falta"></div>
+</section>
+<section class="r-secao" aria-labelledby="titulo-alertas">
+<h2 id="titulo-alertas">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path></svg>
+Sinais de alerta
+</h2>
+<p class="pequeno">Problemas que o grupo disse existir. Não tiram pontos, mas pedem ação.</p>
+<div id="report-alertas" class="r-alertas"></div>
+</section>
+<section id="report-verificar-bloco" class="r-secao" aria-labelledby="titulo-verificar" hidden>
+<h2 id="titulo-verificar">Verificar em campo</h2>
+<p class="pequeno">Perguntas respondidas com "Não sei". Procurem a resposta com quem conhece o assunto e voltem aqui para corrigir. Nas perguntas com nota, "Não sei" vale zero ponto até lá; nos sinais de alerta e nas políticas públicas, não muda a nota.</p>
+<ul id="report-verificar" class="lista"></ul>
+</section>
+<section class="r-secao r-cinza" aria-labelledby="titulo-contexto">
+<h2 id="titulo-contexto"><span class="numero fase-PP">5</span> Políticas públicas</h2>
+<p class="pequeno">Contexto, sem nota. O guia FAO põe as políticas públicas em todas as fases do círculo, e elas não dependem só dos produtores (guia FAO, p. 3).</p>
+<ul id="report-contexto" class="lista"></ul>
+</section>
+<section class="r-secao" aria-labelledby="titulo-inpi">
+<h2 id="titulo-inpi">Documentos para o pedido no INPI</h2>
+<div id="report-inpi" class="cartao"></div>
+</section>
+<section class="r-secao r-azul" aria-labelledby="titulo-universidade">
+<h2 id="titulo-universidade">O papel da universidade</h2>
+<div id="report-universidade"></div>
+</section>
+<section class="r-secao r-plano" aria-labelledby="titulo-plano">
+<h2 id="titulo-plano">Plano de execução</h2>
+<div id="report-plano"></div>
+</section>
+<section class="r-secao" aria-labelledby="titulo-metodologia">
+<h2 id="titulo-metodologia">Como a nota foi calculada</h2>
+<p class="pequeno">A regra da pontuação, com as fontes, e a conta desta avaliação, fase por fase.</p>
+<button type="button" id="botao-metodologia" onclick="alternarMetodologia()" aria-expanded="false" aria-controls="metodologia-detalhe" class="btn btn-contorno no-print">
+Mostrar a regra e a conta
+</button>
+<div id="metodologia-detalhe" hidden>
+<h3>A regra</h3>
+<ul>
+<li><strong>Respostas.</strong> "Sim" vale 1 ponto; a resposta do meio vale meio ponto; "Não" e "Não sei" valem zero. A resposta do meio muda de nome conforme a pergunta ("Em parte", "Só alguns", "Estão pesquisando"), e o valor é sempre o mesmo. "Não sei" fica na conta e vai para a lista "verificar em campo". "Não se aplica" pede o motivo e tira a pergunta da conta. Nos sinais de alerta e nas políticas públicas, as respostas são só "Sim", "Não" e "Não sei".</li>
+<li><strong>Peso único.</strong> Toda pergunta que conta vale 1. O guia FAO não traz pesos para os critérios e avisa que não oferece soluções prescritivas (guia FAO, p. xxii). O que separa os requisitos de base das demais perguntas é a trava, explicada abaixo.</li>
+<li><strong>Percentual da fase.</strong> (Sim + 0,5 × em parte ou em andamento) ÷ (perguntas da fase − "não se aplica"). Exemplo: na Qualificação, com 20 perguntas, 18 "Sim" e 2 "Não" dão 18 ÷ 20 = 90%.</li>
+<li><strong>Faixas.</strong> 80% ou mais é Avançada; de 50% a 79%, Intermediária; abaixo de 50%, Inicial. A comparação usa o valor exato: 79,5% é Intermediária. Esses cortes não vêm da FAO; são os da versão anterior da calculadora, mantidos para não mudar resultados sem necessidade.</li>
+<li><strong>Trava dos requisitos de base.</strong> Se algum requisito de base da fase não for "Sim", a fase fica no máximo Intermediária, qualquer que seja o percentual. São 16: ID01, ID03 e ID21; QL05, QL07, QL10, QL15, QL18, QL27, QL28 e QL29; RM01, RM06 e RM18; RP01 e RP03. A base está nos requisitos prévios do guia FAO (p. 11) e nas condições de registro da Portaria INPI/PR nº 04/2022 (art. 22, §2º). Requisito de base não aceita "não se aplica". O mesmo vale para QL13, QL19 e RM02, que a Portaria também exige para o pedido (art. 14, §2º, e art. 16, II). ID10, QL03 e RM05 também não aceitam, porque cabem em qualquer projeto. Com um único produtor na área, saem da conta ID21, QL29, RM01, RM02, RM04 e RM18, que tratam da reunião de produtores e da entidade coletiva (Portaria, art. 14, §3º, e art. 16, §1º).</li>
+<li><strong>Sinais de alerta.</strong> ID16, ID18, QL25 e RP02 não entram na nota. Nelas, "Sim" indica um problema a acompanhar, e não um avanço.</li>
+<li><strong>Contexto.</strong> As duas perguntas de políticas públicas (PP02 e RP11) aparecem no relatório sem nota (guia FAO, p. 3).</li>
+<li><strong>Estágio geral.</strong> É a menor faixa entre as fases que contam, depois das travas. Antes do registro, contam a Identificação e a Qualificação; as outras duas aparecem como preparação. Depois do registro, contam as quatro. Nem a FAO nem a Portaria definem um estágio de maturidade: a menor faixa e essa divisão são regras da calculadora. Elas se apoiam em dois pontos: a Reprodução avalia o resultado das três fases anteriores e não vem sozinha, nem quando o produto dá mais lucro (guia FAO, p. 5); e o registro é o começo de outro processo, e não o fim (Casos FAO 2013, p. 77).</li>
+<li><strong>Registro e maturidade.</strong> O registro reconhece uma situação que já existe (Portaria, art. 8º). Na Indicação de Procedência, ele mostra que o lugar ficou conhecido pelo produto; na Denominação de Origem, que o lugar dá ao produto as suas qualidades (art. 9º). O INPI confere os requisitos da lei e da Portaria (art. 22, § 2º), e nenhum deles mede a venda, a divisão do ganho ou o efeito na natureza. Por isso, uma IG registrada pode não estar no estágio Avançado. O guia FAO diz que a proteção legal não é uma conquista em si, e sim um marco possível de um processo em curso (p. xii).</li>
+<li><strong>IG já registrada.</strong> Entram duas perguntas na Remuneração: a RM17 (venda com o nome oficial da IG), que conta como requisito de base, e a RM19 (defesa do nome), que conta como as demais. Se a RM17 ou a QL18 (quem confere as regras) não for "Sim", o estágio geral fica no máximo Intermediário (Casos FAO 2013, p. 77; Portaria, art. 15).</li>
+<li><strong>Pronto para o pedido no INPI.</strong> Leitura separada da nota. Só fica pronto com as 13 perguntas que a Portaria exige em "Sim" (QL05, QL07, QL10, QL13, QL15, QL18, QL19, QL27, QL28, QL29, RM01, RM02 e RM18) e os documentos conferidos. Com um único produtor, são 9 perguntas, porque a Portaria dispensa a entidade coletiva. Quem decide o pedido é o INPI.</li>
+<li><strong>Ordem do plano de execução.</strong> Primeiro os requisitos de base, depois os sinais de alerta e, por fim, as demais perguntas, na ordem das fases. Antes do registro, o que é só preparação vai para o fim. A assembleia que aprova o caderno (QL29) vem depois da entidade coletiva (RM01) e do estatuto (RM18), porque a ata é da entidade coletiva que faz o pedido (Portaria, art. 16, V).</li>
+<li><strong>Poucas respostas.</strong> Se mais de 1/3 das perguntas de uma fase for "não se aplica", o relatório avisa que o percentual se apoia em poucas respostas.</li>
+</ul>
+<p class="fonte">Regra própria da calculadora. Fontes: guia FAO 2010, <em>Uniendo personas, territorios y productos</em>; livro de casos FAO 2013; Portaria INPI/PR nº 04/2022.</p>
+<h3>A conta desta avaliação</h3>
+<table class="conta" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Fase</th>
+<th role="columnheader">Sim</th>
+<th role="columnheader">Em parte ou em andamento</th>
+<th role="columnheader">Não</th>
+<th role="columnheader">Não sei</th>
+<th role="columnheader">Não se aplica</th>
+<th role="columnheader">Total</th>
+<th role="columnheader">Conta</th>
+<th role="columnheader">Requisito que travou</th>
+</tr>
+</thead>
+<tbody id="metodologia-conta" role="rowgroup"></tbody>
+</table>
+</div>
+</section>
+</div>
+<div class="r-fim no-print">
+<div class="botoes">
+<button type="button" onclick="reverRespostas()" class="btn btn-contorno">Rever as respostas</button>
+<button type="button" onclick="restartAssessment()" class="btn btn-contorno">Nova avaliação</button>
+<button type="button" onclick="imprimir('completo')" class="btn btn-contorno">Imprimir o relatório completo</button>
+<button type="button" onclick="imprimir('resumo')" class="btn btn-azul">Imprimir o resumo</button>
+</div>
+<div class="cartao">
+<p id="report-salvas"></p>
+<div class="botoes">
+<button type="button" onclick="baixarAvaliacao()" class="btn btn-contorno">Baixar as respostas</button>
+<button type="button" onclick="apagarAvaliacaoSalva()" class="btn btn-contorno">Apagar as respostas</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<dialog id="glossario" class="no-print" aria-labelledby="titulo-glossario">
+<h2 id="titulo-glossario" tabindex="-1" autofocus>Glossário</h2>
+<dl id="glossario-lista"></dl>
+<p class="pequeno">Nas fontes, "Portaria" é a INPI/PR nº 04/2022.</p>
+<form method="dialog">
+<button class="btn btn-azul">Fechar</button>
+</form>
+</dialog>
+<dialog id="aviso-impressao" class="no-print" aria-labelledby="titulo-aviso-impressao">
+<h2 id="titulo-aviso-impressao" tabindex="-1" autofocus>A impressão não abriu</h2>
+<p>O aplicativo em que esta página está aberta não começou a impressão. Isso costuma acontecer quando ela abre dentro de outro aplicativo, como o de mensagens ou o de arquivos.</p>
+<ol>
+<li>Baixem as respostas, no botão abaixo.</li>
+<li>Abram esta página no Chrome.</li>
+<li>No início, toquem em "Abrir um arquivo baixado" e escolham o arquivo baixado.</li>
+<li>No relatório, toquem em imprimir e escolham "Salvar como PDF".</li>
+</ol>
+<form method="dialog" class="botoes">
+<button type="button" onclick="baixarAvaliacao()" class="btn btn-contorno">Baixar as respostas</button>
+<button class="btn btn-azul">Fechar</button>
+</form>
+</dialog>
+<script src="js/ig-scan.js?v=c09b9135cc"></script>
+</body>
+</html>
